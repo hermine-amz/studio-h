@@ -20,7 +20,7 @@ create table if not exists public.invitation_events (
   status text not null default 'draft' check (status in ('draft', 'published', 'archived')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  constraint invitation_events_slug_format check (slug ~ '^[a-z0-9]+([ -][a-z0-9]+)*$')
+  constraint invitation_events_slug_format check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$')
 );
 
 create index if not exists invitation_events_owner_id_idx
